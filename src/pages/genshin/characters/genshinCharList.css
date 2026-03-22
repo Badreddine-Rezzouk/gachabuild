@@ -1,0 +1,31 @@
+.text-shadow-anemo {
+    text-shadow: 0 0 10px #4ade80;
+}
+.text-shadow-hydro {
+    text-shadow: 0 0 10px #1f63ff;
+}
+
+.bg-5-stars {
+    background-color: #ffac12;
+}
+.bg-4-stars {
+    background-color: #8512ff;
+}
+.bg-unknown {
+    background-color: #959595;
+}
+
+/* Override Link styling for character cards */
+.character-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+.character-card a {
+    color: white;
+    text-decoration: none;
+}
+
+.character-card p {
+    color: white;
+}
