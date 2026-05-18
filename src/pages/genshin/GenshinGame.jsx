@@ -1,38 +1,47 @@
-import { Routes, Route, Link, useNavigate } from 'react-router-dom';
-import GenshinCharList from './characters/GenshinCharList';
+import { Routes, Route, Link } from 'react-router-dom';
+import GenshinCharList from './characters/genshinCharList';
 import DynamicCharacter from './characters/DynamicCharacter';
+import GenshinTeams from './teams/GenshinTeams';
 
 function GenshinGame() {
-  const navigate = useNavigate();
-
   const categories = [
-    { name: 'Characters', path: 'characters' },
-    { name: 'Teams', path: 'teams' },
+    { name: 'Characters', path: 'characters', desc: 'Browse and build characters', icon: '👤' },
+    { name: 'Teams', path: 'teams', desc: 'Create team compositions', icon: '⚔️' },
   ];
 
   return (
-    <div className="p-8">
-      <button onClick={() => navigate('/')} className="mb-4 px-4 py-2 bg-blue-500 text-white rounded">
-        ← Back to Games
-      </button>
-
-      <h1 className="text-3xl font-bold mb-6">Genshin Impact</h1>
-      
+    <div>
       <Routes>
         <Route path="/" element={
-          <div className="grid grid-cols-3 gap-4">
-            {categories.map((cat) => (
-              <Link key={cat.path} to={cat.path} className="p-6 border rounded-lg hover:bg-gray-100 transition text-center">
-                <h2 className="text-xl font-bold">{cat.name}</h2>
-              </Link>
-            ))}
+          <div>
+            <div className="mb-10">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-1 h-8 bg-gradient-to-b from-cyan-400 to-blue-500 rounded-full" />
+                <h1 className="text-4xl font-bold text-white">Genshin Impact</h1>
+              </div>
+              <p className="text-slate-400 ml-5">Build your perfect party from the world of Teyvat</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {categories.map((cat) => (
+                <Link 
+                  key={cat.path} 
+                  to={cat.path} 
+                  className="group p-7 rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-800/40 to-slate-900/40 hover:from-slate-700/50 hover:to-slate-800/50 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-black/30"
+                >
+                  <div className="text-3xl mb-3">{cat.icon}</div>
+                  <h2 className="text-xl font-bold text-white mb-1">{cat.name}</h2>
+                  <p className="text-slate-400 text-sm">{cat.desc}</p>
+                </Link>
+              ))}
+            </div>
           </div>
         } />
 
         <Route path="/characters" element={<GenshinCharList />} />
         <Route path="/characters/:charName" element={<DynamicCharacter />} />
 
-        <Route path="/teams" element={<div className="text-center text-gray-500">Teams coming soon...</div>} />
+        <Route path="/teams" element={<GenshinTeams />} />
       </Routes>
     </div>
   );
